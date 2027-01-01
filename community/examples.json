@@ -1,0 +1,47 @@
+[
+  {
+    "id": "echo-library-en",
+    "language": "en",
+    "why": "The closing question repeats the topic without adding anything. A concrete question about weekend access could help someone plan a visit.",
+    "parent": "The library opens earlier on Saturday so commuters can return books before work.",
+    "flag": "Well said! The library opens earlier on Saturday so commuters can return books. What do you think?",
+    "keep": "Well said! The library opens earlier on Saturday so commuters can return books. Does the side entrance open early too?"
+  },
+  {
+    "id": "echo-library-zh-hant",
+    "language": "zh-Hant",
+    "why": "The generic question adds no detail to the restatement. The second reply asks about a particular library service.",
+    "parent": "讓圖書館提早開門，方便上班族在上班前還書。",
+    "flag": "非常認同你的觀點。圖書館提早開門，方便上班族在上班前歸還圖書。你覺得呢？",
+    "keep": "非常認同你的觀點。圖書館提早開門，方便上班族在上班前歸還圖書。自修室也會一起開放嗎？"
+  },
+  {
+    "id": "echo-commute-zh-hans",
+    "language": "zh-Hans",
+    "why": "Agreeing with someone and repeating their commute story is different from asking about the bus they take.",
+    "parent": "公司把上班时间延后半小时，我终于可以避开早上的人潮。",
+    "flag": "说得太好了！上班时间延后半小时，就能避开早上的人潮。大家怎么看？",
+    "keep": "说得太好了！上班时间延后半小时，就能避开早上的人潮。你现在坐哪班公交车？"
+  },
+  {
+    "id": "keyword-request-en",
+    "language": "en",
+    "why": "Trading a public keyword for a direct message is an engagement tactic. Asking a colleague to reply when available is ordinary coordination.",
+    "flag": "Comment \"garden\" and I’ll DM you the full planting calendar.",
+    "keep": "Reply when you have time and I will send you the planting calendar."
+  },
+  {
+    "id": "editing-remnants-es",
+    "language": "es",
+    "why": "A draft introduction plus an offer to edit the tone suggests an unedited handoff. An update about the actual schedule is useful.",
+    "flag": "Aquí tienes una versión mejorada. El taller empieza a las nueve. Puedo adaptar el tono.",
+    "keep": "El taller empieza a las nueve. Espero que esto te ayude."
+  },
+  {
+    "id": "editing-remnants-ja",
+    "language": "ja",
+    "why": "An editing preface and an offer to revise the same draft reinforce each other. A polite closing alone should be safe.",
+    "flag": "以下は推敲した文章です。受付は午前九時からです。ご希望に合わせて調整できます。",
+    "keep": "受付は午前九時からです。お役に立てれば幸いです。"
+  }
+]

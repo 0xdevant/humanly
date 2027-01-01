@@ -1,0 +1,245 @@
+/*
+ * Injected into X and Threads, so every rule has to survive a stylesheet we do
+ * not control. Class names are prefixed to avoid collision, layout properties
+ * are set explicitly rather than inherited, and nothing here targets a
+ * platform selector — those change without notice.
+ */
+
+/*
+ * The post itself, hidden whole. The bar is a sibling rather than a child —
+ * injecting into the post fights the platform's layout, and on X the article is
+ * a row-flex container that squeezes any remaining content into a
+ * one-character column.
+ */
+.humanly-hidden {
+  display: none !important;
+}
+
+.humanly-bar {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.humanly-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgb(128 128 128 / 0.28);
+  border-radius: 9px;
+  background: rgb(128 128 128 / 0.08);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.humanly-toggle:hover {
+  background: rgb(128 128 128 / 0.16);
+}
+
+.humanly-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.humanly-label {
+  flex: none;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 38%;
+}
+
+/* The evidence. Truncated rather than wrapped so the bar stays one line —
+   the full list is in the title attribute and the expanded post. */
+.humanly-why {
+  flex: 1 1 auto;
+  min-width: 0;
+  opacity: 0.72;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.humanly-show {
+  flex: none;
+  font-weight: 600;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.humanly-show::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.6px solid;
+  border-bottom: 1.6px solid;
+  transform: rotate(45deg) translateY(-2px);
+}
+.humanly-bar--expanded .humanly-show::after { transform: rotate(225deg); }
+.humanly-points {
+  background: #d9f3e5;
+  color: #163f35;
+  flex: none;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Once expanded the bar sits above the restored post, so it shrinks out of the
+   way rather than competing with the content it is annotating. */
+.humanly-bar--expanded .humanly-toggle {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+/*
+ * Badge mode. The wrapper is a zero-height sibling above the post and the pill
+ * is absolutely positioned inside it, so the badge occupies no layout: the post
+ * keeps its own geometry and X's virtualizer keeps its cell measurements.
+ *
+ * The pill sits over the top-left corner, on the avatar. That corner is the one
+ * place both platforms reliably leave free of controls — the top-right holds
+ * the overflow menu — and flagging the author is what the score actually means.
+ */
+.humanly-mark {
+  position: relative;
+  height: 0;
+  z-index: 2;
+}
+
+.humanly-badge {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border: 1px solid rgb(128 128 128 / 0.45);
+  border-radius: 999px;
+  font: 600 10px/1 system-ui, sans-serif;
+  /* Opaque, because it is sitting on top of an avatar. */
+  background: Canvas;
+  color: CanvasText;
+  cursor: help;
+}
+
+.humanly-badge { background: #d9f3e5; color: #163f35; border-color: #91bfa9; }
+.humanly-badge[data-band="farmed"], .humanly-bar[data-band="farmed"] .humanly-points {
+  background: #f8e6c3;
+  color: #694115;
+}
+
+/* Narrow columns: X's own layout drops below ~500px, and the evidence line is
+   the first thing worth sacrificing. */
+@media (max-width: 500px) {
+  .humanly-toggle {
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .humanly-label { max-width: 36%; }
+}
+
+/* Touch devices get no hover, so the affordance must be visible at rest. */
+@media (hover: none) {
+  .humanly-toggle {
+    background: rgb(128 128 128 / 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .humanly-toggle {
+    transition: background-color 120ms ease, opacity 120ms ease;
+  }
+}
+
+
+.humanly-bar--expanded .humanly-toggle {
+  flex-wrap: wrap;
+  opacity: 1;
+}
+.humanly-bar--expanded .humanly-show { margin-left: auto; }
+.humanly-bar--expanded .humanly-why {
+  order: 3;
+  flex-basis: 100%;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  opacity: 1;
+}
+
+.humanly-details {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(18rem, 68vw);
+  font: 400 13px/1.5 system-ui, sans-serif;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0.6rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.humanly-badge:is(:focus, :hover) .humanly-details { display: block; }
+.humanly-badge:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Flags take their own space beside the timestamp or collapsed reply.
+   An opaque background keeps them readable across platform themes. */
+.humanly-bar:has(> .humanly-flag) { display: flex; align-items: center; gap: 6px; }
+.humanly-bar .humanly-toggle { min-width: 0; }
+.humanly-flag {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  align-items: center;
+  line-height: 1;
+}
+.humanly-flag--inline { margin-inline-start: 6px; }
+.humanly-flag--standalone { display: flex; justify-content: flex-end; padding: 2px 10px; }
+.humanly-flag .humanly-report {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  color: #215643;
+  background: #e9f4dc;
+}
+.humanly-flag .humanly-report svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+.humanly-flag .humanly-report:is(:hover,:focus-visible) {
+  background: #c4f777;
+  color: #17241f;
+  border-color: currentColor;
+}
+.humanly-flag .humanly-report:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Humanly settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand"><span>Humanly</span></div>
+      <nav><a href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Feed filter</a>
+        <a href="#try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Try the filter</a>
+        <a href="#mutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-5v16l-5-5H4zM17 10l4 4m0-4l-4 4"/></svg>Muted accounts</a>
+        <a href="#analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4H8zM4 16h6v4H4zM14 16h6v4h-6zM12 8v4m-5 4v-4h10v4"/></svg>AI analysis</a>
+        <a href="#community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-2a6 6 0 0112 0v2m2-8a6 6 0 016 6v2M8 4a3 3 0 110 6 3 3 0 010-6m7 0a3 3 0 110 6"/></svg>Community tools</a>
+        <a href="#weightsSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4m7 4V5m7 14v-9"/></svg>Signal weights</a></nav>
+      <a class="project" href="https://github.com/0xdevant/humanly" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M7 6h11v11"/></svg></a>
+      <span id="status" role="status"></span>
+    </aside>
+    <main>
+      <header class="split">
+        <h1>Settings</h1>
+        <select id="language" aria-label="Language">
+          <option value="auto">Browser language</option>
+          <option value="en">English</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="es">Español</option>
+          <option value="ja">日本語</option>
+        </select>
+        <label class="toggle">
+          <input type="checkbox" id="enabled" role="switch" aria-label="Enable filtering" />
+          <span id="filterLabel">Enable filtering</span>
+          <span id="power"></span><span class="track"></span>
+        </label>
+      </header>
+      <div class="split appearance">
+        <span id="appearanceLabel">Appearance</span>
+        <div class="choices" role="radiogroup" aria-labelledby="appearanceLabel">
+          <label><input type="radio" name="theme" value="system" checked /><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</span></label>
+          <label><input type="radio" name="theme" value="light" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span></label>
+          <label><input type="radio" name="theme" value="dark" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg>Dark</span></label>
+        </div>
+      </div>
+      <section id="feed">
+        <h2>Feed filter</h2>
+        <div class="choices" role="radiogroup" aria-label="Action for flagged posts">
+          <label><input type="radio" name="action" value="collapse" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>Collapse</span></label>
+          <label><input type="radio" name="action" value="badge" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7zM8 8h.01"/></svg>Badge</span></label>
+          <label><input type="radio" name="action" value="off" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4m7 4V5m7 14v-9"/></svg>Score only</span></label>
+        </div>
+        <p class="note">Show restores a collapsed post. Focus a badge to read the reasons. Score only leaves posts unchanged.</p>
+        <div class="split threshold">
+          <label for="threshold">Score threshold</label>
+          <span><output for="threshold" id="thresholdOut"></output> / 100</span>
+        </div>
+        <input type="range" id="threshold" min="0" max="100" step="1" />
+        <p class="note">Posts at or above this score qualify. Raise the default of 25 to flag fewer posts.</p>
+        <label class="row">
+          <input type="checkbox" id="templateMode" />
+          <span>Template filter<small>Check for stock phrases and engagement bait in English, Chinese, Spanish and Japanese.</small></span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="web3Mode" />
+          <span>Web3 mode<small>Give reward farming terms more weight.</small></span>
+        </label>
+      </section>
+
+      <section id="try">
+        <h2>Try the filter</h2>
+        <p class="note">Your sample stays here. It won’t be saved or sent.</p>
+        <textarea rows="3" id="sample" maxlength="8192" spellcheck="false" autocomplete="off" aria-label="Sample post" placeholder="Paste a post or try the example"></textarea>
+        <div class="split">
+          <output id="sampleScore" for="sample"></output>
+          <button type="button" id="example">Try example</button>
+        </div>
+        <ul id="sampleReasons"></ul>
+        <a href="demo.html" target="_blank" rel="noopener">Try sample threads</a>
+        <details id="library">
+          <summary>Pattern library <span class="count" id="patternCount"></span></summary>
+          <div id="categories"></div>
+        </details>
+      </section>
+
+      <section id="mutes">
+        <h2>Muted accounts</h2>
+        <p class="note">Stored on this device. Handles match on both platforms and can change owners.</p>
+        <div class="add">
+          <input type="text" id="muteInput" placeholder="@handle or numeric account ID" aria-label="Account to mute" aria-describedby="muteError" maxlength="64" />
+          <button id="muteAdd" type="button">Mute</button>
+        </div>
+        <p id="muteError" role="alert"></p>
+        <ul id="muteList" class="chips"></ul>
+      </section>
+
+      <section id="analysis">
+        <h2>AI analysis</h2>
+        <p class="note">Connect a local model or use your own API key to review replies scoring 35–69. Your provider may charge for usage.</p>
+        <fieldset id="modelEditor" disabled>
+          <div class="model-grid">
+            <label>Provider
+              <select id="provider">
+                <option value="none">Choose a provider</option>
+              </select>
+            </label>
+            <label id="modelLabel" hidden>Model ID
+              <input type="text" id="modelId" maxlength="256" autocomplete="off" spellcheck="false" />
+            </label>
+          </div>
+          <div id="customFields" hidden>
+            <label>API base URL
+              <input type="url" id="modelBase" maxlength="1024" autocomplete="off" spellcheck="false" placeholder="https://provider.example/v1" />
+            </label>
+            <small id="urlHint"></small>
+            <label>API key <span class="count">if required</span>
+              <input type="password" id="modelKey" maxlength="4096" autocomplete="new-password" spellcheck="false" />
+            </label>
+            <small>Saved in this Chrome profile without extra encryption. Use a restricted key. Changing the provider or URL requires a new key.</small>
+            <label>Analysis instructions <span class="count">optional</span>
+              <textarea id="instructions" rows="2" maxlength="1500" autocomplete="off" spellcheck="false" placeholder="For example, give more weight to unrelated token promotions."></textarea>
+            </label>
+            <small>The model gets your instructions and the two post texts. Never include secrets. Check that you trust the server before granting site access.</small>
+          </div>
+          <div class="model-actions">
+            <button id="saveModel" type="button" hidden>Save model</button>
+            <button id="testModel" type="button" hidden>Test connection</button>
+            <button id="forgetModel" type="button" hidden>Forget model and key</button>
+          </div>
+          <small id="testHint" hidden>Test sends your instructions and a sample conversation to the saved model. Your provider may charge for this request.</small>
+        </fieldset>
+        <p class="note" id="modelStatus" role="status"></p>
+        <label class="row" id="analysisToggle" hidden>
+          <input type="checkbox" id="llmGrading" disabled />
+          <span><span id="analysisLabel">Analyze eligible replies</span><small id="analysisDetails"></small></span>
+        </label>
+      </section>
+
+      <section id="community">
+        <h2>Community tools</h2>
+        <p class="note" id="communityHost" dir="auto"></p>
+        <label class="row">
+          <input type="checkbox" id="showReportFlags" role="switch" />
+          <span><span class="flag-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3c4-3 7 3 12 0v9c-5 3-8-3-12 0"/></svg>Show report flags</span><small>Flag missed spam or a useful post on X and Threads to improve the filter. You review each report before sending it to Humanly.</small></span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="useSharedBlocklist" />
+          <span>Shared blocklist<small>Download reviewed accounts hourly. Matches require a numeric account ID on the page. No post text is sent.</small></span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="contribute" />
+          <span>Automatically contribute evidence<small>Send replies scoring 70+, parent text, handles or IDs and evidence to our reviewers with a random token. This may include restricted posts. Reviewers keep submissions for account review.</small></span>
+        </label>
+      </section>
+
+      <details id="weightsSection">
+        <summary>Signal weights</summary>
+        <p class="note">Adjust how much each signal counts. The default is 1×. Set a weight to zero to ignore it.</p>
+        <div id="weights"></div>
+      </details>
+
+      <footer>
+        <button id="reset" type="button">Reset settings, model and mutes</button>
+      </footer>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

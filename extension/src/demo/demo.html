@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try sample threads · Humanly</title>
+  <link rel="stylesheet" href="content.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header><img src="icon48.png" alt="" width="38" height="38"><b class="wordmark">Humanly</b><span>Offline demo</span></header>
+  <main>
+    <section class="controls" aria-label="Demo controls">
+      <h1>Try the filter</h1>
+      <label for="case">Sample thread</label>
+      <select id="case"></select>
+      <p id="note"></p>
+      <div class="range"><label for="cutoff">Collapse at</label><output id="value" for="cutoff"></output></div>
+      <input type="range" min="0" max="100" id="cutoff">
+      <label class="context"><input type="checkbox" id="context" checked> Compare replies in this thread</label>
+      <p class="hint">Turn this off to score each reply on its own.</p>
+      <details id="editor">
+        <summary>Edit sample text</summary>
+        <label for="parentText">Original post</label>
+        <textarea id="parentText" maxlength="1024" rows="3" spellcheck="false" autocomplete="off"></textarea>
+        <label for="replyText">One reply per line, up to 12</label>
+        <textarea id="replyText" maxlength="8192" rows="7" spellcheck="false" autocomplete="off"></textarea>
+        <button type="button" id="apply">Try these replies</button>
+      </details>
+      <details id="import">
+        <summary>Try a copied thread</summary>
+        <p class="hint">Open a post on X or Threads and select Copy thread in the extension popup. Paste below. Up to 150 replies, 8,192 characters each. The clipboard may contain private text.</p>
+        <label for="capture">Copied thread</label>
+        <textarea id="capture" spellcheck="false" autocomplete="off" rows="4"></textarea>
+        <button id="load" type="button">Preview locally</button>
+        <p id="error" role="alert"></p>
+      </details>
+      <button id="reset" type="button">Reset example</button>
+    </section>
+    <section class="thread" aria-label="Sample conversation">
+      <div class="toolbar">
+        <div role="group" aria-label="Filter preview">
+          <button type="button" id="before" aria-pressed="false">Before</button>
+          <button type="button" id="after" aria-pressed="true">Filtered</button>
+        </div>
+        <strong id="stats" role="status"></strong>
+      </div>
+      <div id="thread"></div>
+      <p class="help">Select a collapsed row to see the reply and its score. Scores describe patterns in the text. They can’t tell you who wrote it.</p>
+    </section>
+  </main>
+  <footer>Samples are fictional · Runs locally with the extension’s rules · No sign-in, uploads or changes to your settings</footer>
+  <script src="demo.js"></script>
+</body>
+</html>

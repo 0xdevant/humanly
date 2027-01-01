@@ -1,0 +1,61 @@
+{
+  "_note": "Synthetic fixtures modelled on observed InfoFi/engagement-farming patterns. Replace or supplement with real captured threads before trusting the numbers. `swarm` is ground truth: true = farmed/coordinated, false = organic.",
+  "threads": [
+    {
+      "id": "t1-farmed-crypto",
+      "parent": "Breaking down why modular DA layers are underpriced right now. Long thread on the supply dynamics nobody is modelling correctly.",
+      "replies": [
+        { "id": "r1", "authorId": "1001", "text": "This is exactly the kind of alpha that separates real builders from tourists. $TIA is going to change everything, mark my words 🔥", "swarm": true },
+        { "id": "r2", "authorId": "1002", "text": "This is exactly the type of alpha that separates real builders from tourists. $AVAIL is going to change everything, mark my words 🚀", "swarm": true },
+        { "id": "r3", "authorId": "1003", "text": "this is exactly the kind of alpha that separates the real builders from tourists. $EIGEN will change everything, mark my words!!", "swarm": true },
+        { "id": "r4", "authorId": "1004", "text": "This is exactly the kind of alpha that separates real builders from the tourists. $CELE is going to change everything mark my words 💎", "swarm": true },
+        { "id": "r5", "authorId": "1005", "text": "Great thread! The fundamentals here are severely underrated. Most people will only realize when it's already too late.", "swarm": true },
+        { "id": "r6", "authorId": "1006", "text": "Great thread! The fundamentals here are severely underrated — most people only realize when it is already too late.", "swarm": true },
+        { "id": "r7", "authorId": "1007", "text": "great thread!! the fundamentals here are severely underrated. most people will only realise when its already too late 👀", "swarm": true },
+        { "id": "r8", "authorId": "1008", "text": "Incredible breakdown 🧵 The fundamentals here are severely underrated. Most people will only realize when it's already too late.", "swarm": true },
+        { "id": "r9", "authorId": "2001", "text": "The supply side argument only holds if restaking demand keeps absorbing new issuance. What happens if that flattens out in Q3?", "swarm": false },
+        { "id": "r10", "authorId": "2002", "text": "Disagree on the pricing. You're assuming blob demand scales linearly with rollup count, but the big rollups already batch aggressively.", "swarm": false },
+        { "id": "r11", "authorId": "2003", "text": "do you have the data for the second chart anywhere? would like to reproduce", "swarm": false },
+        { "id": "r12", "authorId": "2004", "text": "Good thread", "swarm": false },
+        { "id": "r13", "authorId": "2005", "text": "this", "swarm": false },
+        { "id": "r14", "authorId": "2006", "text": "+1", "swarm": false },
+        { "id": "r15", "authorId": "2007", "text": "well said", "swarm": false },
+        { "id": "r16", "authorId": "2008", "text": "great post 🙏", "swarm": false }
+      ]
+    },
+    {
+      "id": "t2-organic-hard-negatives",
+      "parent": "After 6 years I'm leaving the team today. Grateful for everyone who made it possible.",
+      "replies": [
+        { "id": "r20", "authorId": "3001", "text": "Congratulations! Wishing you all the best in what comes next 🎉", "swarm": false },
+        { "id": "r21", "authorId": "3002", "text": "Congrats! Wishing you all the best for the next chapter!", "swarm": false },
+        { "id": "r22", "authorId": "3003", "text": "congrats man, best of luck with whatever is next", "swarm": false },
+        { "id": "r23", "authorId": "3004", "text": "Congratulations, wishing you the best!", "swarm": false },
+        { "id": "r24", "authorId": "3005", "text": "Thank you for everything you did for the community. Good luck sir, we will miss you very much.", "swarm": false },
+        { "id": "r25", "authorId": "3006", "text": "Thank you so much for all your work sir. Good luck for your future, you will be missed.", "swarm": false },
+        { "id": "r26", "authorId": "3007", "text": "Sad to see you go! You were the reason I joined in the first place honestly.", "swarm": false },
+        { "id": "r27", "authorId": "3008", "text": "6 years is a long run. Enjoy the break before whatever is next.", "swarm": false },
+        { "id": "r28", "authorId": "3009", "text": "noooo who is going to review my PRs now", "swarm": false },
+        { "id": "r29", "authorId": "3010", "text": "Grateful for everyone who made it possible — this is what it should always be about. Congrats!", "swarm": false },
+        { "id": "r30", "authorId": "3011", "text": "\"Grateful for everyone who made it possible\" — genuinely the best way to close out a run like that.", "swarm": false },
+        { "id": "r31", "authorId": "3012", "text": "all the best!", "swarm": false }
+      ]
+    },
+    {
+      "id": "t3-mixed",
+      "parent": "New airdrop checker is live. Connect wallet to see if you qualify for the first season.",
+      "replies": [
+        { "id": "r40", "authorId": "4001", "text": "Just checked and I qualified! This project keeps delivering value to early supporters, truly bullish on the roadmap ahead 🚀", "swarm": true },
+        { "id": "r41", "authorId": "4002", "text": "Just checked and I qualified!! This project keeps delivering value for early supporters, truly bullish on the roadmap ahead 🔥", "swarm": true },
+        { "id": "r42", "authorId": "4003", "text": "just checked and i qualified! this project keeps delivering value to the early supporters. truly bullish on the roadmap ahead", "swarm": true },
+        { "id": "r43", "authorId": "4004", "text": "Just checked and I qualified 🎯 This project keeps delivering value to early supporters — truly bullish on the roadmap ahead!", "swarm": true },
+        { "id": "r44", "authorId": "4005", "text": "Just checked and I qualified! This project keeps delivering value to early supporters, truly bullish on the roadmap 💎🙌", "swarm": true },
+        { "id": "r45", "authorId": "5001", "text": "Why does the checker need a wallet connect just to read eligibility? A signature would be enough and safer for everyone.", "swarm": false },
+        { "id": "r46", "authorId": "5002", "text": "didn't qualify despite being in since the testnet, kind of gutted honestly", "swarm": false },
+        { "id": "r47", "authorId": "5003", "text": "Is there a season 2 planned or is this the whole allocation?", "swarm": false },
+        { "id": "r48", "authorId": "5004", "text": "PSA to everyone: this exact pattern is how drainers work. Verify the domain before you connect anything.", "swarm": false },
+        { "id": "r49", "authorId": "5005", "text": "qualified 🎉", "swarm": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name = "humanly"
+main = "server/src/worker.ts"
+compatibility_date = "2026-08-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "humanly"
+# Filled in by `wrangler d1 create humanly`.
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Daily cleanup also deletes manual reports older than 90 days.
+# Blocklist ageing. Entries expire after 180 days rather than persisting
+# forever — the list has to be able to forget, or it becomes a permanent record
+# of accusations nobody re-checked. Idempotent, so a missed run costs nothing.
+[triggers]
+crons = ["17 4 * * *"]
+
+# Shared limit per network address, 60 requests a minute on /v1 routes. Counts
+# are approximate and kept per Cloudflare location. Use an unused namespace_id.
+[[ratelimits]]
+name = "API_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

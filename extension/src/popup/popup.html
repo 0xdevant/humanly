@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Humanly</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="split">
+      <div class="brand"><span>Humanly</span></div>
+      <div class="appearance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        <select id="theme" aria-label="Appearance" title="Appearance">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="enabled" aria-label="Enable filtering" role="switch" />
+        <span id="power"></span><span class="track"></span>
+      </label>
+    </header>
+
+    <main id="controls">
+    <div class="status"><div role="status"><span id="statusDot"></span><span id="statusText">Checking this tab…</span></div>
+      <a id="samples" href="demo.html" target="_blank" rel="noopener" hidden>Try sample threads<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button id="capture" type="button" disabled title="Copy thread" aria-label="Copy thread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8zM4 16V4h12"/></svg></button>
+    </div>
+
+    <section>
+      <h2>Flagged posts</h2>
+      <div class="choices" role="radiogroup" aria-label="Action for flagged posts">
+        <label><input type="radio" name="action" value="collapse" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>Collapse</span></label>
+        <label><input type="radio" name="action" value="badge" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7zM8 8h.01"/></svg>Badge</span></label>
+        <label><input type="radio" name="action" value="off" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4m7 4V5m7 14v-9"/></svg>Score only</span></label>
+      </div>
+      <div class="split threshold">
+        <h2><label for="threshold">Score threshold</label></h2>
+        <span class="thresholdValue"><button type="button" id="resetThreshold" hidden>Reset to 25</button><output for="threshold" id="thresholdOut"></output> / 100</span>
+      </div>
+      <input type="range" id="threshold" min="0" max="100" step="1" aria-describedby="thresholdHint" />
+      <p class="note" id="thresholdHint" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <label class="row">
+        <input type="checkbox" id="templateMode" />
+        <span>Template filter<small>Repeated phrasing and engagement bait.</small></span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="web3Mode" />
+        <span>Web3 mode<small>Stronger checks for reward farming.</small></span>
+      </label>
+      <p class="note privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v10H6zM8 10V7a4 4 0 018 0v3"/></svg><span id="privacy"></span></p>
+    </section>
+
+    <div class="community split">
+      <button id="reportPost" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3c4-3 7 3 12 0v9c-5 3-8-3-12 0"/></svg>Report a post</button>
+      <button id="myReports" type="button">My reports</button>
+    </div>
+    <footer class="split">
+      <button id="options" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>All settings</button>
+      <button id="openModel" type="button"><span>AI analysis</span><span id="modelState"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </footer>
+    <p id="saved" role="status"></p>
+    </main>
+    <div id="review" hidden>
+      <div class="split">
+        <h2 id="reviewTitle" tabindex="-1"></h2>
+        <button id="cancelReport" type="button">Cancel</button>
+      </div>
+      <p id="reviewHint" class="note"></p>
+      <div id="reviewList"></div>
+      <form id="reportForm" hidden autocomplete="off">
+        <fieldset>
+          <legend>How would you label this post?</legend>
+          <div class="choices">
+            <label><input type="radio" name="feedbackLabel" value="slop" checked><span>Looks like slop</span></label>
+            <label><input type="radio" name="feedbackLabel" value="useful"><span>Useful</span></label>
+          </div>
+        </fieldset>
+        <label for="reportReason">Reason (optional)</label>
+        <select id="reportReason"></select>
+        <label for="reportText">Text for reviewers</label>
+        <textarea id="reportText" rows="3" spellcheck="false" dir="auto" required></textarea>
+        <label id="parentOption"><input id="includeParent" type="checkbox">Include original post</label>
+        <textarea id="reportParent" aria-label="Original post" rows="2" spellcheck="false" dir="auto" hidden disabled></textarea>
+        <p class="note">Remove private details. Your example helps reviewers improve the filter. We send the text shown, your choices, platform, local score, rule version and a random installation token. Daily cleanup removes reports older than 90 days.</p>
+        <p class="note" id="reportHost" dir="auto"></p>
+        <button id="sendReport" type="submit">Send report</button>
+      </form>
+      <p role="status" id="reportResult"></p>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

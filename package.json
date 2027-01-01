@@ -1,0 +1,50 @@
+{
+  "name": "humanly",
+  "version": "0.6.1",
+  "description": "Filter spam and templated replies on X and Threads with local rules and optional AI analysis.",
+  "scripts": {
+    "examples": "node --import tsx --test shared/src/scoring/community.test.ts",
+    "test": "node --import tsx --test 'shared/src/**/*.test.ts' 'extension/src/**/*.test.ts' 'server/src/**/*.test.ts'",
+    "serve": "tsx --env-file-if-exists=.env server/src/index.ts",
+    "spike": "node --import tsx spike/run.ts",
+    "captures": "node --import tsx spike/check-captures.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run typecheck && npm test && npm run spike && npm run captures && npm run build",
+    "release": "npm run check && npm run smoke && node scripts/package.mjs && npm run source",
+    "icons": "node scripts/make-icon.mjs",
+    "source": "node scripts/source.mjs",
+    "typecheck": "tsc --noEmit",
+    "label": "tsx tools/label.ts",
+    "build": "node scripts/build.mjs",
+    "predict": "tsx spike/predict.ts",
+    "feedback": "node --import tsx server/src/feedback-cli.ts",
+    "triage": "tsx --env-file-if-exists=.env server/src/triage-cli.ts",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "cf:schema": "wrangler d1 execute DB --remote --file server/schema.sql",
+    "cf:schema:local": "wrangler d1 execute DB --local --file server/schema.sql"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@hono/node-server": "^2.1.0",
+    "@types/chrome": "^0.2.5",
+    "@types/node": "^26.2.0",
+    "hono": "^4.13.1",
+    "playwright-core": "1.66.0",
+    "sharp": "0.35.5",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1",
+    "wrangler": "^4.123.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xdevant/humanly.git"
+  },
+  "homepage": "https://github.com/0xdevant/humanly",
+  "bugs": {
+    "url": "https://github.com/0xdevant/humanly/issues"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "_note": "Hard cases. These are the ones that decide the parameters. Every negative here is text that LOOKS templated but is independently authored — convention, ritual, quotation, or shared second-language phrasing. Every positive here is farming that has been deliberately varied to evade lexical matching.",
+  "threads": [
+    {
+      "id": "a1-stock-disclaimers",
+      "parent": "Sharing my full portfolio allocation for this cycle and the reasoning behind each position.",
+      "replies": [
+        { "id": "d1", "authorId": "6001", "text": "Not financial advice, always do your own research before investing in anything.", "swarm": false },
+        { "id": "d2", "authorId": "6002", "text": "Not financial advice — always do your own research before investing in anything!", "swarm": false },
+        { "id": "d3", "authorId": "6003", "text": "not financial advice, always do your own research before you invest in anything", "swarm": false },
+        { "id": "d4", "authorId": "6004", "text": "NFA but always do your own research before investing in any of this", "swarm": false },
+        { "id": "d5", "authorId": "6005", "text": "Reminder: this is not financial advice and you should always do your own research.", "swarm": false },
+        { "id": "d6", "authorId": "6006", "text": "What's your rebalancing trigger? Time-based or drawdown-based?", "swarm": false }
+      ]
+    },
+    {
+      "id": "a2-quoting-the-parent",
+      "parent": "The uncomfortable truth is that most protocols are renting liquidity, not building it.",
+      "replies": [
+        { "id": "q1", "authorId": "6101", "text": "\"most protocols are renting liquidity, not building it\" — this is the whole thesis in one line", "swarm": false },
+        { "id": "q2", "authorId": "6102", "text": "\"most protocols are renting liquidity, not building it\" is going straight into my notes", "swarm": false },
+        { "id": "q3", "authorId": "6103", "text": "most protocols are renting liquidity, not building it. Been saying this for two years and getting laughed at.", "swarm": false },
+        { "id": "q4", "authorId": "6104", "text": "\"renting liquidity, not building it\" — brutal and completely correct", "swarm": false },
+        { "id": "q5", "authorId": "6105", "text": "Counterpoint: renting liquidity is fine if the rent converts to retention. The failure is not measuring conversion.", "swarm": false }
+      ]
+    },
+    {
+      "id": "a3-second-language-conventions",
+      "parent": "Full tutorial on running your own node, step by step with screenshots.",
+      "replies": [
+        { "id": "s1", "authorId": "6201", "text": "Thank you so much sir for this information, it is very helpful for us beginners.", "swarm": false },
+        { "id": "s2", "authorId": "6202", "text": "Thank you sir for this information, it is very helpful for beginners like us.", "swarm": false },
+        { "id": "s3", "authorId": "6203", "text": "thank you so much sir, this information is very helpful for us the beginners", "swarm": false },
+        { "id": "s4", "authorId": "6204", "text": "Very helpful information sir, thank you so much for sharing with us.", "swarm": false },
+        { "id": "s5", "authorId": "6205", "text": "Sir please make also one video for windows setup, it will be very helpful.", "swarm": false },
+        { "id": "s6", "authorId": "6206", "text": "step 4 fails for me on arm64, the binary isn't published for that arch", "swarm": false }
+      ]
+    },
+    {
+      "id": "a4-ritual-greeting",
+      "parent": "gm",
+      "replies": [
+        { "id": "g1", "authorId": "6301", "text": "gm gm, hope everyone has a productive and profitable day ahead today", "swarm": false },
+        { "id": "g2", "authorId": "6302", "text": "gm! hope everyone has a productive day ahead", "swarm": false },
+        { "id": "g3", "authorId": "6303", "text": "gm hope you all have a very productive day ahead of you", "swarm": false },
+        { "id": "g4", "authorId": "6304", "text": "gm frens, productive day ahead for everyone hopefully", "swarm": false }
+      ]
+    },
+    {
+      "id": "a5-paraphrased-swarm",
+      "parent": "Season 1 rewards are now claimable for all eligible wallets.",
+      "replies": [
+        { "id": "p1", "authorId": "7001", "text": "Been here since day one and the team has never once failed to deliver on a promise. Genuinely one of the strongest communities in the space right now.", "swarm": true },
+        { "id": "p2", "authorId": "7002", "text": "Here since the very beginning and this team has never failed to deliver what they promised. Easily one of the strongest communities in the space today.", "swarm": true },
+        { "id": "p3", "authorId": "7003", "text": "I have been here from day one and not once has the team failed to deliver on a promise. Truly one of the strongest communities in this space right now.", "swarm": true },
+        { "id": "p4", "authorId": "7004", "text": "Supporting since day 1 — the team has never broken a single promise. Without doubt one of the strongest communities in the entire space at the moment.", "swarm": true },
+        { "id": "p5", "authorId": "8001", "text": "Claim page is throwing a nonce error for me on Firefox, works on Chrome. Anyone else?", "swarm": false },
+        { "id": "p6", "authorId": "8002", "text": "eligible wallets snapshot was taken when exactly? my main was funded a week before launch", "swarm": false }
+      ]
+    }
+  ]
+}
